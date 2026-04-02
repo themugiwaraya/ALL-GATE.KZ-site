@@ -5,288 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ALL GATE.KZ — Автоматика для ворот в Алматы</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  :root{
-    --green:#22c55e;
-    --green-dark:#16a34a;
-    --green-glow:rgba(34,197,94,0.15);
-    --bg:#0a0a0a;
-    --bg2:#111111;
-    --bg3:#161616;
-    --text:#f0f0f0;
-    --muted:#888;
-    --border:rgba(255,255,255,0.08);
-  }
-  html{scroll-behavior:smooth}
-  body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
-
-  /* ===================== NAV ===================== */
-  nav{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:0 5%;height:70px;
-    background:rgba(10,10,10,0.95);
-    border-bottom:1px solid var(--border);
-    backdrop-filter:blur(10px);
-  }
-  .logo{display:flex;align-items:center;gap:10px}
-  .logo-icon{
-    width:40px;height:40px;background:var(--green);
-    border-radius:8px;display:flex;align-items:center;justify-content:center;
-  }
-  .logo-icon svg{width:24px;height:24px;fill:#000}
-  .logo-text{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:#fff}
-  .logo-sub{font-size:9px;color:var(--green);letter-spacing:3px;font-weight:600;display:block;margin-top:-4px}
-  .nav-links{display:flex;gap:32px;list-style:none}
-  .nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:0.5px;transition:color 0.2s}
-  .nav-links a:hover{color:var(--green)}
-  .nav-cta{
-    background:var(--green);color:#000;border:none;
-    padding:10px 24px;border-radius:6px;
-    font-family:'Montserrat',sans-serif;font-weight:700;font-size:13px;
-    letter-spacing:0.5px;cursor:pointer;transition:background 0.2s;
-  }
-  .nav-cta:hover{background:var(--green-dark)}
-
-  /* ===================== HERO ===================== */
-  .hero{
-    min-height:100vh;display:flex;align-items:center;
-    position:relative;overflow:hidden;padding:70px 5% 0;
-  }
-  .hero-bg{
-    position:absolute;inset:0;
-    background:linear-gradient(135deg,#000 0%,#0d1a0d 50%,#000 100%);
-  }
-  /* Анимированная сетка на фоне */
-  .hero-grid{
-    position:absolute;inset:0;
-    background-image:
-      linear-gradient(rgba(34,197,94,0.05) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(34,197,94,0.05) 1px,transparent 1px);
-    background-size:60px 60px;
-    animation:gridMove 20s linear infinite;
-  }
-  @keyframes gridMove{0%{background-position:0 0}100%{background-position:60px 60px}}
-  .hero-content{position:relative;z-index:2;max-width:650px}
-  .hero-badge{
-    display:inline-flex;align-items:center;gap:8px;
-    background:var(--green-glow);border:1px solid rgba(34,197,94,0.3);
-    border-radius:20px;padding:6px 16px;
-    font-size:12px;color:var(--green);font-weight:600;letter-spacing:1px;margin-bottom:28px;
-  }
-  .hero-badge::before{
-    content:'';width:6px;height:6px;background:var(--green);
-    border-radius:50%;animation:pulse 1.5s infinite;
-  }
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
-  h1{
-    font-family:'Bebas Neue',sans-serif;
-    font-size:clamp(52px,7vw,88px);
-    line-height:0.95;letter-spacing:2px;margin-bottom:20px;
-  }
-  h1 span{color:var(--green)}
-  .hero-sub{font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:16px;max-width:480px}
-  .hero-price{font-size:14px;color:#aaa;margin-bottom:36px}
-  .hero-price strong{color:var(--green);font-size:18px}
-  .hero-btns{display:flex;gap:16px;flex-wrap:wrap}
-  .btn-primary{
-    background:var(--green);color:#000;border:none;
-    padding:16px 32px;border-radius:8px;
-    font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;
-    letter-spacing:0.5px;cursor:pointer;transition:all 0.2s;
-    display:inline-flex;align-items:center;gap:8px;
-  }
-  .btn-primary:hover{background:var(--green-dark);transform:translateY(-2px)}
-  .btn-outline{
-    background:transparent;color:#fff;
-    border:1px solid rgba(255,255,255,0.2);
-    padding:16px 32px;border-radius:8px;
-    font-family:'Montserrat',sans-serif;font-weight:600;font-size:14px;
-    cursor:pointer;transition:all 0.2s;
-  }
-  .btn-outline:hover{border-color:var(--green);color:var(--green)}
-  .hero-stats{
-    position:absolute;bottom:40px;right:5%;
-    display:flex;gap:40px;z-index:2;
-  }
-  .stat{text-align:center}
-  .stat-num{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--green);line-height:1}
-  .stat-label{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
-
-  /* ===================== SECTIONS ===================== */
-  section{padding:100px 5%}
-  .section-tag{font-size:11px;color:var(--green);letter-spacing:3px;text-transform:uppercase;font-weight:600;margin-bottom:12px}
-  h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,60px);letter-spacing:1px;line-height:1.05}
-
-  /* ===================== WORKS ===================== */
-  .works{background:var(--bg2)}
-  .works-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px}
-  .works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-  .work-item{
-    aspect-ratio:4/3;background:var(--bg3);
-    border:1px solid var(--border);
-    position:relative;overflow:hidden;cursor:pointer;
-  }
-  /* Первый элемент занимает 2 колонки */
-  .work-item:nth-child(1){grid-column:span 2;aspect-ratio:auto;min-height:280px}
-  .work-placeholder{
-    width:100%;height:100%;min-height:200px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:12px;color:var(--muted);transition:all 0.3s;
-  }
-  .work-item:hover .work-placeholder{color:var(--green)}
-  .work-icon{font-size:32px}
-  /* Подпись внизу карточки */
-  .work-tag{
-    position:absolute;bottom:12px;left:12px;
-    background:rgba(0,0,0,0.8);border:1px solid var(--border);
-    border-radius:4px;padding:4px 10px;font-size:11px;color:#fff;letter-spacing:0.5px;
-  }
-  /*
-    КАК ДОБАВИТЬ ФОТО:
-    Замените содержимое .work-item на:
-    <img src="ПУТЬ_К_ФОТО.jpg" alt="Описание" style="width:100%;height:100%;object-fit:cover;">
-  */
-
-  /* ===================== WHY US ===================== */
-  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:56px}
-  .why-card{
-    background:var(--bg2);border:1px solid var(--border);
-    padding:40px 32px;position:relative;transition:border-color 0.3s;
-  }
-  .why-card:hover{border-color:rgba(34,197,94,0.3)}
-  /* Зелёная черта сверху при наведении */
-  .why-card::before{
-    content:'';position:absolute;top:0;left:0;right:0;height:2px;
-    background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;
-  }
-  .why-card:hover::before{transform:scaleX(1)}
-  .why-num{font-family:'Bebas Neue',sans-serif;font-size:56px;color:rgba(34,197,94,0.15);line-height:1;margin-bottom:16px}
-  .why-title{font-size:16px;font-weight:700;margin-bottom:10px;color:#fff}
-  .why-text{font-size:13px;color:var(--muted);line-height:1.7}
-  .why-accent{color:var(--green);font-weight:700}
-
-  /* ===================== SERVICES ===================== */
-  .services{background:var(--bg2)}
-  .services-list{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:56px}
-  .service-item{
-    background:var(--bg);border:1px solid var(--border);
-    padding:32px;display:flex;gap:20px;align-items:flex-start;
-    transition:border-color 0.3s;cursor:pointer;
-  }
-  .service-item:hover{border-color:rgba(34,197,94,0.4)}
-  .service-ico{
-    width:48px;height:48px;
-    background:var(--green-glow);border:1px solid rgba(34,197,94,0.3);
-    border-radius:8px;display:flex;align-items:center;justify-content:center;
-    flex-shrink:0;font-size:20px;
-  }
-  .service-name{font-size:15px;font-weight:700;margin-bottom:6px;color:#fff}
-  .service-desc{font-size:12px;color:var(--muted);line-height:1.6}
-  .service-price{font-size:13px;color:var(--green);font-weight:600;margin-top:8px}
-
-  /* ===================== FORM ===================== */
-  .form-section{background:var(--bg3);position:relative;overflow:hidden}
-  /* Зелёное свечение в углу */
-  .form-section::before{
-    content:'';position:absolute;top:-200px;right:-200px;width:500px;height:500px;
-    background:radial-gradient(circle,rgba(34,197,94,0.08) 0%,transparent 70%);
-    pointer-events:none;
-  }
-  .form-wrap{max-width:600px;margin:0 auto;text-align:center}
-  .form-wrap h2{margin-bottom:12px}
-  .form-wrap p{color:var(--muted);margin-bottom:48px;font-size:14px}
-  .form-row{display:flex;gap:12px;margin-bottom:12px}
-  .form-input{
-    flex:1;background:var(--bg2);border:1px solid var(--border);
-    border-radius:8px;padding:16px 20px;color:#fff;
-    font-family:'Montserrat',sans-serif;font-size:14px;
-    outline:none;transition:border-color 0.2s;
-  }
-  .form-input:focus{border-color:var(--green)}
-  .form-input::placeholder{color:var(--muted)}
-  .form-select{
-    flex:1;background:var(--bg2);border:1px solid var(--border);
-    border-radius:8px;padding:16px 20px;color:var(--muted);
-    font-family:'Montserrat',sans-serif;font-size:14px;
-    outline:none;cursor:pointer;appearance:none;
-  }
-  .form-select:focus{border-color:var(--green)}
-  .form-btn{
-    width:100%;background:var(--green);color:#000;border:none;
-    padding:18px;border-radius:8px;
-    font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;
-    cursor:pointer;letter-spacing:0.5px;transition:background 0.2s;margin-top:8px;
-  }
-  .form-btn:hover{background:var(--green-dark)}
-  .form-note{font-size:11px;color:var(--muted);margin-top:12px}
-
-  /* ===================== CONTACTS ===================== */
-  .contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px;align-items:start}
-  .contact-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px}
-  .contact-ico{
-    width:44px;height:44px;
-    background:var(--green-glow);border:1px solid rgba(34,197,94,0.3);
-    border-radius:8px;display:flex;align-items:center;justify-content:center;
-    font-size:18px;flex-shrink:0;
-  }
-  .contact-label{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
-  .contact-val{font-size:15px;color:#fff;font-weight:500}
-  .social-links{display:flex;gap:12px;margin-top:32px}
-  .social-btn{
-    width:44px;height:44px;background:var(--bg2);border:1px solid var(--border);
-    border-radius:8px;display:flex;align-items:center;justify-content:center;
-    color:var(--muted);font-size:18px;cursor:pointer;transition:all 0.2s;text-decoration:none;
-  }
-  .social-btn:hover{border-color:var(--green);color:var(--green)}
-  /* Место под карту */
-  .map-placeholder{
-    background:var(--bg2);border:1px solid var(--border);border-radius:12px;
-    height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:16px;color:var(--muted);
-  }
-  /*
-    КАК ВСТАВИТЬ КАРТУ:
-    Замените .map-placeholder на iframe от Google Maps или 2GIS:
-    <iframe src="ВАША_ССЫЛКА" width="100%" height="320" style="border:0;border-radius:12px" allowfullscreen></iframe>
-  */
-  .map-ico{font-size:40px}
-
-  /* ===================== FOOTER ===================== */
-  footer{
-    background:var(--bg);border-top:1px solid var(--border);
-    padding:40px 5%;display:flex;justify-content:space-between;align-items:center;
-  }
-  .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px}
-  .footer-text{font-size:12px;color:var(--muted)}
-
-  /* ===================== FLOATING WA BUTTON ===================== */
-  .float-wa{
-    position:fixed;bottom:30px;right:30px;
-    width:56px;height:56px;background:#25d366;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    cursor:pointer;z-index:99;
-    box-shadow:0 4px 20px rgba(37,211,102,0.4);
-    animation:floatBounce 3s ease-in-out infinite;
-    text-decoration:none;font-size:26px;
-  }
-  @keyframes floatBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-
-  /* ===================== АДАПТИВ (МОБИЛКА) ===================== */
-  @media(max-width:768px){
-    .nav-links{display:none}
-    h1{font-size:48px}
-    .hero-stats{position:static;margin-top:40px;justify-content:flex-start}
-    .works-grid{grid-template-columns:1fr}
-    .work-item:nth-child(1){grid-column:span 1}
-    .why-grid{grid-template-columns:1fr}
-    .services-list{grid-template-columns:1fr}
-    .contacts-grid{grid-template-columns:1fr}
-    .form-row{flex-direction:column}
-    footer{flex-direction:column;gap:16px;text-align:center}
-  }
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -311,7 +30,7 @@
     <li><a href="#contacts">Контакты</a></li>
   </ul>
   <!-- ЗАМЕНИТЕ href на ваш номер: tel:+77001234567 -->
-  <button class="nav-cta" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">
+  <button class="nav-cta js-scroll" data-target="form-section">
     ПОЗВОНИТЬ
   </button>
 </nav>
@@ -329,10 +48,10 @@
     </p>
     <p class="hero-price">Цена с установкой от <strong>260 000 тг.</strong> — замер бесплатно</p>
     <div class="hero-btns">
-      <button class="btn-primary" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">
+      <button class="btn-primary js-scroll" data-target="form-section">
         📞 БЕСПЛАТНЫЙ ВЫЗОВ
       </button>
-      <button class="btn-outline" onclick="document.getElementById('works').scrollIntoView({behavior:'smooth'})">
+      <button class="btn-outline js-scroll" data-target="works">
         Наши работы →
       </button>
     </div>
@@ -627,6 +346,8 @@
 <!-- ==================== КНОПКА WHATSAPP ==================== -->
 <!-- ЗАМЕНИТЕ номер на свой: wa.me/77001234567 -->
 <a class="float-wa" href="https://wa.me/77000000000" target="_blank" title="Написать в WhatsApp">💬</a>
+</a>
+<script src="main.js"></script>
 
 </body>
 </html>
